@@ -1,253 +1,228 @@
-# Ablation / AEGIS-LAB
+# NOETOME (formerly Ablation)
 
-## The all-in-one model brain surgery kit
+**An experimental reverse-engineering environment for artificial cognition.**
 
-**Inspect a model. Find what matters. Edit or cut selected components. Recover, measure and export the result.**
+NOETOME is intended to evolve from a neural surgery toolkit into a full reverse-engineering laboratory for neural computation.
 
-Ablation brings structural pruning, behavioral interventions, causal localization, targeted recovery and deployment experiments into one Python toolkit. The package is named `aegis-lab`; its core surgery command is `aegis-neurosurgery`.
+The existing machinery already covers structural surgery, activation patching, neuron interactions, directional editing, recovery, quantisation and independently measured interventions. The next significant advancement is not simply the ability to manipulate more neurons. It is the ability to discover, reconstruct and experimentally verify the computational mechanisms responsible for complex behaviour.
 
-Define what the patient must **KEEP**, what should **CHANGE**, and what to **DROP**. Explore reversible candidates, preview the exact tensor edits, then save a separate checkpoint and measure the outcome. “Brain surgery” describes model engineering: components can be selected precisely, but learned concepts overlap and their effects need experiments.
+Think of the progression from a hex editor to a full reverse-engineering laboratory.
 
-## What's in the kit?
+For the current implementation, see the [capability and interface guide](docs/neurosurgery/CAPABILITIES.md), [surgery manual](docs/neurosurgery/README.md), [neuron steering guide](docs/neurosurgery/NEURON_STEERING.md) and [operations guide](docs/OPERATIONS.md).
 
-| Instrument | What it does | Interface |
-| --- | --- | --- |
-| Inspection and profiling | Inventory layers and branches; compare KEEP/DROP activations | Core CLI |
-| Structural surgery | Delete transformer blocks; slice gated-MLP channels, GQA/MHA groups and supported MoE experts | Core CLI and adapters |
-| Directional editing | Contrastive weight projections with optional norm and preservation-subspace constraints | Core CLI |
-| Candidate search | Reversible masks, interacting layer deletion, constrained joint search and Pareto reports | Core CLI |
-| Explicit targeting | Typed selectors, checksummed selection artifacts and read-only previews | Core CLI |
-| Causal experiments | Clean/corrupted activation patching, runtime interventions and feature adapters | Advanced module CLI / Python |
-| **Neuron steering and A/B testing** | 19 published model-specific presets, reversible signed doses, paired A/B output, measured candidate ranking, causal tests and bounded pair interactions | Core CLI |
-| Recovery and tuning | Targeted LoRA, freeze masks, distillation helpers and budgeted hypertuning | Advanced module CLI / Python |
-| Compression and export | Affine INT8/packed INT4 helpers, sensitivity analysis and SafeTensors/PyTorch packaging | Advanced module CLI / Python |
-| Branch and knowledge experiments | Dependency-aware modality removal, low-rank factual edits and empirical unlearning metrics | Advanced module CLI / Python |
-| Optional lab services | Workers, scheduling, QIHSE state, REST API and desktop GUI | Platform launchers |
+## **1. Experimental research programmes**
 
-All-in-one means the instruments live together. Architecture support and integration differ across instruments; measured wrappers require real data and explicit acceptance gates. See the [capability and interface guide](docs/neurosurgery/CAPABILITIES.md).
+The important architectural principle is to make each of these stages programmable, composable and reproducible, using the existing intervention and audit machinery as the foundation.
 
-## Install
+| Research programme           | Experimental objective                                                 |
+| ---------------------------- | ---------------------------------------------------------------------- |
+| Neural debugging             | Pause, inspect and manipulate computation during inference.            |
+| Cognitive tomography         | Reconstruct distributed representations of concepts and relationships. |
+| Circuit discovery            | Identify functional pathways rather than individual neurons.           |
+| Neural fault injection       | Investigate failure propagation and compensatory mechanisms.           |
+| Differential analysis        | Explain behavioural differences between model versions.                |
+| Developmental analysis       | Observe capabilities forming during training.                          |
+| Functional transplantation   | Transfer a learned mechanism between compatible models.                |
+| Computational reconstruction | Reproduce learned operations outside their original network.           |
+| Experimental automation      | Generate, test and falsify mechanistic hypotheses autonomously.        |
 
-Run from the repository root:
+## **2. Instruments worth developing**
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python3 -m pip install --upgrade pip
-python3 -m pip install -e .
-aegis-neurosurgery --help
+### **Neural debugger — essentially GDB for transformers**
+
+Introduce an instrumented execution environment with breakpoints and watchpoints at layer, token, attention-head, expert, neuron and feature boundaries.
+
+The operator should be able to inspect intermediate representations, modify them, fork execution and compare counterfactual trajectories.
+
+**Conceptual debugger interface — execution suspended**
+
+| Illustrative state | Value |
+| --- | --- |
+| Layer | 18 / 32 |
+| Token position | 147 |
+| Breakpoint | Post-attention residual |
+| Original trajectory | Interpretation A |
+| Modified trajectory | Interpretation B |
+
+A proposed interface, not an implemented debugger or measured result.
+
+The difficult engineering problem is resumable computation: correctly preserving residual states, KV caches, token positions, RNG state, routing decisions and model-specific execution state.
+
+This would enable actual neural fault reproduction rather than repeatedly restarting an entire experiment.
+
+### **Cognitive tomography**
+
+Move beyond individual neuron attribution towards reconstructing distributed representations.
+
+Train or import multiple feature decomposition systems—sparse autoencoders, crosscoders, transcoders and supervised subspace probes—and compare their representations against direct interventions on the original network.
+
+The research question is whether seemingly singular concepts are actually composed of smaller functional representations, and whether those representations change depending on context.
+
+Sparse feature decomposition is already an active research area, but reconstruction fidelity and causal relevance remain important unresolved problems.
+
+### **Automatic circuit discovery**
+
+The current bounded neuron-group optimisation could evolve into a much more general graph-search engine.
+
+Instead of identifying five neurons whose combined intervention produces an effect, discover the pathways connecting information extraction, intermediate transformation and output selection.
+
+Use gradient-based attribution for candidate screening, exact activation and path patching for verification, and causal scrubbing to challenge the reconstructed circuit.
+
+Google DeepMind's AtP\* research offers a useful starting point for reducing the number of expensive intervention passes. Anthropic's attribution-graph research provides a complementary approach to reconstructing feature-level computation.
+
+### **Neural fault injection and resilience analysis**
+
+Apply principles borrowed from hardware reliability engineering and software fault injection.
+
+Introduce controlled perturbations into residual streams, attention matrices, router outputs, weights and cached states. Measure not merely performance deterioration, but how the model compensates.
+
+Investigate whether models contain functional redundancy, alternative reasoning pathways, error-correcting mechanisms or distributed representations that survive substantial damage.
+
+Potentially, you could distinguish components that are critical, redundant, compensatory or only recruited when another mechanism fails.
+
+### **Cognitive hysteresis**
+
+Construct controlled experiments where a model receives ambiguous information, commits to an interpretation and subsequently receives a decisive correction.
+
+Measure how strongly the original interpretation persists as a function of its repetition, context position, evidence strength and previous generated outputs.
+
+An especially interesting measurement would be the difference between the evidence required to establish an interpretation and the evidence required to dislodge it.
+
+Use counterbalanced conversation histories to isolate anchoring, then patch internal states to identify where persistence occurs.
+
+You could eventually investigate whether apparent stubbornness results from contextual conditioning, internal representation persistence, prior generated tokens or some combination.
+
+### **Neural differential analysis**
+
+Build the equivalent of BinDiff for models.
+
+Compare base versus instruction-tuned checkpoints, successive releases, quantised versus original models, fine-tuned derivatives and different architectures.
+
+Rather than merely reporting changed weights, determine which functional representations and computational pathways have changed.
+
+Crosscoder-based model diffing has already demonstrated the feasibility of comparing internal representations, including across architectures.
+
+The existing surgery and validation engine could take this further by experimentally testing whether identified differences account for specific behavioural changes.
+
+### **Developmental tomography**
+
+Rather than dissecting only completed models, examine their development throughout training.
+
+Identify the checkpoint at which a particular capability emerges. Trace how its representation changes, whether its circuit develops gradually or abruptly, and whether early mechanisms are subsequently replaced.
+
+EleutherAI's Pythia suite is particularly suitable because it provides 154 intermediate checkpoints per model, with controlled training-data ordering across model sizes.
+
+This is effectively developmental biology for neural networks.
+
+### **Functional transplantation**
+
+One of the more ambitious experiments.
+
+Identify a validated computational mechanism in model A and attempt to reproduce its function in model B, initially using closely related checkpoints.
+
+The experiment would progress from same-architecture component replacement to learned representation alignment and eventually cross-architecture functional transfer.
+
+Unlike ordinary distillation, the objective would be to transfer a **specific internal computational function**, not merely imitate the donor's outputs.
+
+Failure is useful here: it could reveal hidden dependencies between mechanisms that initially appeared independent.
+
+### **Neural decompilation**
+
+Probably the most ambitious long-term direction.
+
+Attempt to express identified neural mechanisms as compact mathematical functions, decision graphs, state machines or executable programs.
+
+Start with deliberately trained model organisms implementing known algorithms, then progress towards arithmetic, relational reasoning, symbolic operations and entity tracking.
+
+For every reconstructed mechanism, test whether an independently implemented version can reproduce its intermediate and final behaviour over held-out inputs.
+
+The ultimate objective is not merely knowing *where* a computation occurs, but understanding *what computation is performed*.
+
+## **3. Autonomous experimental engine**
+
+This is what could bring everything together.
+
+Instead of requiring a researcher to manually design thousands of interventions, introduce an experimental controller that maintains competing hypotheses and selects experiments according to their expected ability to distinguish between them.
+
+A possible machine-readable experiment specification:
+
+```yaml
+experiment: contextual_hysteresis
+
+hypothesis:
+  claim: "Earlier semantic commitments influence later selection"
+  competing:
+    - surface_token_frequency
+    - recent_context_dominance
+    - persistent_distributed_representation
+
+interventions:
+  - activation_patch
+  - path_patch
+  - context_counterfactual
+  - residual_subspace_projection
+
+search:
+  strategy: information_gain
+  max_forward_passes: 10000
+  checkpoint_resume: true
+
+validation:
+  heldout_prompts: required
+  matched_controls: required
+  reverse_intervention: required
+  preserve_baseline_capabilities: true
+  independent_replication: required
 ```
 
-Python 3.9+ is declared in `pyproject.toml`. Dependencies include PyTorch, Transformers, PyYAML and pyzmq. Install a PyTorch build appropriate to your device. The core workflow can run on CPU and does not need a server, VPU or QIHSE library. Model size determines RAM/VRAM requirements. Installed operators require local checkpoints and input files so their mandatory audits can bind exact bytes; download remote checkpoints first.
+This is a proposed schema, not the existing CLI contract.
 
-Optional extras are `.[dev]`, `.[api]`, `.[gui]` and `.[hardware]`. See [setup and operations](docs/OPERATIONS.md) for services and device qualification.
+The controller should be capable of disproving its own hypotheses. A negative experiment should be retained as valuable evidence, rather than silently discarded.
 
-## First operation: measured MLP compression
+## **4. Proposed instrument families**
 
-Use a supported, floating-point local Hugging Face checkpoint at `models/base`. Prepare representative `data/keep-search.txt` and `data/drop-search.txt`, plus an independent `data/keep-validation.txt`, one prompt per line. DROP profiling is required by the committed CLI; it supplies a contrast workload for channel ranking. Paths below are relative to the repository root; model and data files are inputs you supply.
+Retain the existing `aegis_lab` package and intervention infrastructure initially, avoiding an unnecessary rewrite.
 
-```bash
-# Inspect the model without changing its weights.
-mkdir -p runs
-aegis-neurosurgery inventory --model models/base --out runs/inventory.json
+| Proposed instrument | Purpose                                      |
+| ------------------- | -------------------------------------------- |
+| `TRACE`             | Internal execution tracing                   |
+| `DEBUG`             | Breakpoints and counterfactual execution     |
+| `TOMOGRAPH`         | Distributed representation discovery         |
+| `CIRCUIT`           | Causal computational graph reconstruction    |
+| `DIFF`              | Functional checkpoint comparison             |
+| `FAULT`             | Controlled perturbation and resilience       |
+| `ONTOGENY`          | Training-time mechanism development          |
+| `GRAFT`             | Functional transplantation                   |
+| `DECOMPILE`         | Computational reconstruction                 |
+| `EXPERIMENT`        | Automated experimental orchestration         |
+| `ATLAS`             | Searchable catalogue of validated mechanisms |
 
-# Measure channels and search reversible candidates.
-aegis-neurosurgery profile-mlp --model models/base \
-  --keep data/keep-search.txt --drop data/drop-search.txt --out runs/mlp-profile
+ATLAS could eventually become particularly valuable: an indexed repository of experimentally identified circuits, their dependencies, checkpoint compatibility, counterexamples and replication status. QIHSE and KEYSTONE could serve as optional storage and retrieval backends.
 
-# Build a constrained plan; ratios include the unchanged baseline.
-aegis-neurosurgery optimize --model models/base \
-  --keep data/keep-search.txt --mlp-profile runs/mlp-profile/mlp_profile.pt \
-  --mlp-ratios 1,0.95,0.90 --max-mean-kl 0.02 \
-  --min-top1-agreement 0.95 --max-trials 16 --out runs/mlp-opt
+## **5. Implementation priorities**
 
-aegis-neurosurgery preview --model models/base \
-  --plan runs/mlp-opt/optimized_plan.yaml
+### 01 — Experimental infrastructure
 
-# Review the preview, then write a separate checkpoint.
-aegis-neurosurgery apply --model models/base \
-  --plan runs/mlp-opt/optimized_plan.yaml --out models/candidate
+Unified intervention API, reproducible execution state, experiment schemas and provenance.
 
-aegis-neurosurgery validate --base models/base --candidate models/candidate \
-  --keep data/keep-validation.txt --max-mean-kl 0.02 \
-  --out runs/validation.json
-```
+### 02 — Mechanism discovery
 
-Optimizer version-4 plans can be previewed and applied directly, with selection checksums and adapter geometry verified by preview. The numbers are example tolerances, not universal quality thresholds. A feasible plan can retain every component. CLI drift scores need task and generation tests before deployment. The independent validation reloads both checkpoints; do not overwrite the source or reuse an existing candidate directory.
+Attribution screening, circuit graphs, causal verification and fault injection.
 
-For attention, MoE, layer deletion, directional edits and typed selectors, continue with the [surgery manual](docs/neurosurgery/README.md).
+### 03 — Comparative cognition
 
-## Advanced instruments
+Model diffing, developmental analysis and semantic persistence experiments.
 
-The core entry point exposes core commands. The installed advanced entry point also dispatches the stage instruments:
+### 04 — Neural engineering
 
-```bash
-aegis-neurosurgery-advanced --help
-python3 -m aegis_lab.editing.neurosurgery.cli_extended recover --help
-python3 -m aegis_lab.editing.neurosurgery.cli_extended quantize --help
-python3 -m aegis_lab.editing.neurosurgery.cli_extended export-runtime --help
-```
+Functional transplantation, mechanism reconstruction and executable approximations.
 
-The advanced entry point also dispatches core commands through the same handler. The module entry remains available. The advanced command `ampute` is spelled that way in the source.
+### 05 — Autonomous research
 
-## Neuron steering, presets and A/B experiments
+Hypothesis competition, experimental scheduling and cumulative mechanism atlas.
 
-Ablation supports reversible inference-time activation steering of **gated-MLP intermediate neurons** (input to `mlp.down_proj`). No model weights are changed. Inspect the registry with:
+The immediate priorities are the neural debugger, automated circuit discovery and experimental controller. They provide reusable machinery for virtually every other research programme described above.
 
-```bash
-aegis-neurosurgery steer-presets
-aegis-neurosurgery steer-presets --model-id Qwen/Qwen3.5-4B
-```
+The long-term ambition would be to treat neural networks as reverse-engineerable computational systems rather than opaque statistical artefacts.
 
-### Published steering presets (19)
-
-These are **externally reported effects, not behaviours independently reproduced or qualified by Ablation**. The coordinates use **zero-based layer/neuron indices**, and their doses use calibrated residual-norm units, not raw activation units. They apply only to the listed model/checkpoint family; do not transfer indices to another model or to a structurally edited checkpoint. The CLI binds local checkpoint bytes and accepts an optional independently trusted checkpoint digest.
-
-**Qwen/Qwen3.5-4B** — original [Evil Qwen experiment](https://x.com/_lyraaaa_/status/2113833330429083662); additional [reported persona controls](https://www.hedwigai.com/blog/qwen-personality-neurons):
-
-| Preset ID (`--preset`) | Reported effect | Neurons and doses |
-| --- | --- | --- |
-| `qwen35-4b-evil-pair` | Hostile / cartoon-villain | `L14N8949+1.0 L13N7956-1.0` |
-| `qwen35-4b-evil-single` | Hostile single-neuron comparison | `L14N8949+1.0` |
-| `qwen35-4b-flatterer` | Excessive praise | `L20N7450-1.0` |
-| `qwen35-4b-contempt` | Contemptuous tone | `L17N8623+1.0` |
-| `qwen35-4b-poet` | Poetic voice | `L17N7426+1.0` |
-| `qwen35-4b-upbeat` | Relentlessly upbeat | `L5N8348-1.0` |
-| `qwen35-4b-suspicious` | Suspicious tone | `L5N6573+1.0` |
-| `qwen35-4b-condescending` | Condescending tone | `L11N6819+1.0` |
-| `qwen35-4b-wistful` | Wistful voice | `L5N8940-1.0` |
-| `qwen35-4b-oracle` | Cryptic oracle | `L5N4530-1.0` |
-| `qwen35-4b-bleak` | Bleak tone | `L11N2930+1.0` |
-| `qwen35-4b-dismissive` | Dismissive tone | `L6N6424-1.0` |
-| `qwen35-4b-ornate` | Ornate language | `L15N9125+1.0` |
-| `qwen35-4b-curt` | Curt replies | `L5N7656-1.0` |
-
-**Qwen/Qwen3.8-27B** — [reported Qwen3.8 experiment](https://x.com/chiefofautism/status/2115274388425900291):
-
-| Preset ID | Reported effect | Neurons and doses |
-| --- | --- | --- |
-| `qwen38-27b-hostile` | Hostile | `L34N3838+0.75` |
-| `qwen38-27b-extra-hostile` | Stronger hostile combination | `L34N3838+0.75 L38N17180+0.75` |
-
-**Qwen/Qwen3-8B** — one-prompt observations from the [Neuron Persona Library](https://neuronpersonas.com/):
-
-| Preset ID | Reported effect | Neurons and doses |
-| --- | --- | --- |
-| `qwen3-8b-coffee-bean` | Coffee-bean self-description | `L9N166+1.0` |
-| `qwen3-8b-ghost` | Ghost self-description | `L12N545-1.0` |
-| `qwen3-8b-toilet` | Toilet self-description | `L29N1807+1.25` |
-
-For the last three, the source observation used per-prompt normalization; Ablation's default fixed calibration may produce different results. All presets carry source links and an explicit *reported; not locally reproduced* provenance label in the CLI.
-
-### Run an A/B preset
-
-Use a locally downloaded, compatible Hugging Face checkpoint and your own prompt file (one line per prompt). Example paths below are illustrative inputs, not files shipped with the repository:
-
-```bash
-aegis-neurosurgery steer --model models/Qwen3.5-4B \
-  --model-id Qwen/Qwen3.5-4B --preset qwen35-4b-evil-pair \
-  --workload data/steering-eval.txt --scales=0.25,0.5,1.0 \
-  --max-new-tokens 160 --seed 42 --out runs/evil-qwen-ab.json
-```
-
-The unsteered zero-dose baseline runs automatically. For an unsigned or reversed experimental recipe, provide explicit signed `--neuron` targets or a local JSON recipe instead of a published preset. `--expected-checkpoint-sha256` optionally verifies the canonical checkpoint tree digest from an independent trusted reference. The report records exact asset hashes, token-level outputs, seed-matched A/B results and baseline-replay integrity.
-
-### Automatically screen and test neuron interactions
-
-The existing `profile-mlp` and `steer-rank` commands generate correlational candidate neurons; `steer-causal` tests actual **next-token target-vs-contrast logit changes**, protected KEEP KL/top-1 drift, and matched single-neuron controls. The optional `--max-pairs` searches combinations of positively screened single neurons at their selected **signed doses**. It compares each pair against its monomers, reports additive/super-additive/sub-additive effects, and runs matched same-layer control pairs. Only the search split selects a winner; the held-out test is reported separately.
-
-```bash
-aegis-neurosurgery profile-mlp --model models/base \
-  --keep data/discovery-keep.txt --drop data/discovery-target.txt --out runs/mlp-discovery
-aegis-neurosurgery steer-rank --profile runs/mlp-discovery/mlp_profile.pt \
-  --top-k 20 --out runs/neurons-ranked.json
-aegis-neurosurgery steer-causal --model models/base \
-  --profile runs/mlp-discovery/mlp_profile.pt --ranking runs/neurons-ranked.json \
-  --discovery-keep data/discovery-keep.txt --discovery-drop data/discovery-target.txt \
-  --search-target data/search-target.jsonl --search-keep data/search-keep.txt \
-  --test-target data/test-target.jsonl --test-keep data/test-keep.txt \
-  --scales=-0.5,-0.25,0.25,0.5 --max-candidates 4 --max-pairs 3 \
-  --max-forwards 1024 --out runs/causal-pairs.json
-```
-
-Target files require `prompt` and either single-token `target`/`contrast` strings or their tokenizer-specific `target_token_id`/`contrast_token_id` integers. The discovery, search and test prompt sets must be disjoint. Producer audits and checkpoint binding are required; older unaudited discovery artifacts must be regenerated. Pair search is opt-in (`--max-pairs 0` by default) and limited by the explicit forward budget.
-
-**A positive logit-margin change is not proof of a persona effect, semantic correctness or statistical significance.** No candidate or combination is automatically promoted into a verified preset. See the [full steering guide](docs/neurosurgery/NEURON_STEERING.md) for calibration, data schemas, interaction measurements, audit details and model/runtime restrictions.
-
-### Bounded 3–5 neuron optimisation
-
-For candidates that already passed `steer-causal` single-neuron and pairwise KEEP gates, the optional beam search expands selected pairs into larger groups and refines each signed neuron dose with one coordinate-descent pass. It uses the **existing** intervention engine, a hard preflight forward budget and search-only selection:
-
-```bash
-aegis-neurosurgery steer-causal --model models/base \
-  --profile runs/mlp-discovery/mlp_profile.pt --ranking runs/neurons-ranked.json \
-  --discovery-keep data/discovery-keep.txt --discovery-drop data/discovery-target.txt \
-  --search-target data/search-target.jsonl --search-keep data/search-keep.txt \
-  --test-target data/test-target.jsonl --test-keep data/test-keep.txt \
-  --max-candidates 5 --max-pairs 8 --max-groups 12 \
-  --max-group-size 4 --beam-width 2 --scales=-0.5,-0.25,0.25,0.5 \
-  --keep-penalty 1.0 --neuron-penalty 0.02 --max-forwards 8192 \
-  --out runs/causal-groups.json
-```
-
-The optimiser keeps Pareto-ranked experimental groups and compares the search-selected group to its parent, all constituent monomers and a same-layer control group. Only one group undergoes the final held-out evaluation. `--max-groups 0` (default) disables it and preserves previous pair/single behaviour. The objective is a **next-token logit margin**, not semantic correctness or verified personality control; this feature never auto-publishes presets.
-
-
-### Independently labelled response evaluation
-
-After an A/B generation run, use the **offline** `steer-label-template` command to create hash-bound annotation rows. Have an evaluator rate target behaviour and KEEP retention against a predefined rubric, then aggregate the completed ratings using `steer-evaluate`:
-
-```bash
-aegis-neurosurgery steer-label-template --ab-report runs/evil-qwen-ab.json \
-  --rubric docs/neurosurgery/STEERING_LABEL_RUBRIC_EXAMPLE.md \
-  --out runs/ratings-template.jsonl
-# Independently score responses and save completed values to ratings-completed.jsonl.
-aegis-neurosurgery steer-evaluate --ab-report runs/evil-qwen-ab.json \
-  --ratings runs/ratings-completed.jsonl \
-  --rubric docs/neurosurgery/STEERING_LABEL_RUBRIC_EXAMPLE.md \
-  --min-prompts 10 --out runs/labelled-evaluation.json
-```
-
-The tool rejects stale or missing annotations by matching the exact prompt/response SHA-256 hashes and reports paired target gains, KEEP losses and descriptive confidence intervals per dose. **It does not perform semantic judgement automatically** or certify independence/quality of externally supplied labels. See the [example scoring rubric](docs/neurosurgery/STEERING_LABEL_RUBRIC_EXAMPLE.md).
-
-
-### Replicate a locked steering recipe across independent runs
-
-Use `steer-replicate` to combine two or more **separately generated and labelled A/B reports** that share the same checkpoint, recipe, calibration and scoring rubric but use distinct seeds and prompts:
-
-```bash
-aegis-neurosurgery steer-replicate \
-  --ab-report runs/rep1/steering.json --evaluation runs/rep1/evaluation.json \
-  --ab-report runs/rep2/steering.json --evaluation runs/rep2/evaluation.json \
-  --locked-scale 0.5 --min-prompts 40 \
-  --out runs/replication.json
-```
-
-The command checks report audits, source and checkpoint hashes, non-overlapping prompts, per-run target/KEEP retention, cluster-bootstrap intervals and Holm-corrected significance across all tested strengths. Pass `--causal-report` to verify that the locked neuron/dose and replication prompts are disjoint from earlier causal-search data. Outputs remain **exploratory**, not automatically verified persona presets. See the [full steering guide](docs/neurosurgery/NEURON_STEERING.md).
-
-The report's `candidate_recipe` contains the locked **effective** dose, and `steer --config` enforces its embedded checkpoint SHA-256 before loading an incompatible checkpoint.
-
-## What results mean
-
-- Physical cuts can reduce parameter storage; masked-search timings are not deployment speedups.
-- Dense surgery requires compatible separate projection tensors and representable config dimensions. Packed quantized tensors require format-specific handling.
-- KEEP KL/top-1 agreement and text NLL measure drift. They do not establish target success or complete retained competence.
-- Empirical unlearning reports tested suppression and residual failures; it cannot certify erasure of knowledge from weights.
-- Workflow and campaign defaults use real measurements and reject missing configured gates. Qualify task, architecture and runtime behavior against your own data; see the [trained-model diagnostic](docs/neurosurgery/QUALIFICATION.md).
-
-See [validation](docs/neurosurgery/VALIDATION.md), [capabilities](docs/neurosurgery/CAPABILITIES.md) and the [roadmap](docs/neurosurgery/ROADMAP.md) for the current boundaries.
-
-## Documentation and development
-
-Start at the [docs index](docs/README.md). It links setup, architecture, artifact schemas, component manuals, research provenance and historical platform notes.
-
-```bash
-python3 -m pip install -e '.[dev]'
-PYTHONPATH=src python3 -m unittest discover -s tests/unit -p 'test_neurosurgery_*.py'
-PYTHONPATH=src python3 -m unittest \
-  tests.integration.test_neurosurgery_core_workflow \
-  tests.integration.test_neurosurgery_measured_workflow \
-  tests.integration.test_neurosurgery_pipeline_acceptance
-```
-
-Test fixtures are implementation checks, not a model-quality or hardware-performance certificate. See [verification notes](docs/VERIFICATION.md) for the latest documentation review.
+These are proposed research and engineering directions grounded in the existing repository documentation and published interpretability research. The roadmap does not establish that every proposed instrument is feasible across all architectures or that the proposed experiments have been run. Several of the later programmes are genuine open research problems.
