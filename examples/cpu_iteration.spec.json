@@ -1,0 +1,19 @@
+{
+  "schema": "noetome.lora-cpu.v1",
+  "model": {"path": "rectified_mix.model.json", "sha256": "2a11043974151fb4677f52d018a98170480fde99e60bd391de5e55d32c7a1040"},
+  "train": [
+    {"input": [0, 0, 0], "target": [3.5, -3.25]},
+    {"input": [-1, 0, 1], "target": [2, 0.5]},
+    {"input": [0, -1, 0], "target": [6, -4.5]},
+    {"input": [-0.5, 0, 0.5], "target": [2, -2.25]}
+  ],
+  "held_out": [
+    {"input": [0, 0, 0.5], "target": [3.25, -2.875]},
+    {"input": [0, -0.5, 0], "target": [4.75, -3.875]},
+    {"input": [-0.5, 0, 1], "target": [2.5, -1]}
+  ],
+  "epochs": 160,
+  "learning_rate": 0.1,
+  "min_relative_reduction": 0.8,
+  "budgets": {"max_forwards": 652, "max_output_bytes": 8192, "timeout_seconds": 5}
+}

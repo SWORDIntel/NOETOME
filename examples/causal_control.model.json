@@ -1,0 +1,1 @@
+{"schema":"noetome.model.v1","backend":"torch-tiny-mlp-v1","checkpoint":{"path":"causal_control.checkpoint.json","sha256":"79b641feefd4d511fca58eab99d5f95d22d50f3130893a620b890e72ece600a9"},"geometry":{"input_size":2,"hidden_size":4,"output_size":1}}

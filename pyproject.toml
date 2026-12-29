@@ -2,8 +2,8 @@
 name = "aegis-lab"
 version = "0.1.0"
 license = {file = "LICENSE"}
-description = "Crash-tolerant, hardware-aware model editing platform"
-requires-python = ">=3.9"
+description = "NOETOME neural analysis and hardware-aware model editing"
+requires-python = ">=3.10"
 dependencies = [
     "pyyaml>=6.0",
     "pyzmq>=25.1",
@@ -37,6 +37,7 @@ dev = [
 ]
 
 [project.scripts]
+noetome = "noetome.cli:main"
 aegis = "aegis_lab.cli.main:main"
 aegis-neurosurgery = "aegis_lab.editing.neurosurgery.cli:main"
 aegis-neurosurgery-advanced = "aegis_lab.editing.neurosurgery.cli_extended:main"
@@ -52,4 +53,4 @@ include-package-data = true
 
 [tool.setuptools.packages.find]
 where = ["src"]
-include = ["aegis_lab*"]
+include = ["aegis_lab*", "noetome*"]

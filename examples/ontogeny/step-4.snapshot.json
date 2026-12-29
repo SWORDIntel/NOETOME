@@ -1,0 +1,1 @@
+{"schema":"noetome.ontogeny-snapshot.v1","step":4,"parent_sha256":"cadb3e59b04ad449606d09a61fe5e15b79f7322a5827117d53f1a43c946222cb","model":{"path":"step-4.model.json","sha256":"59b794373ef12cdf01278f844b3fc07ad572fcafcc90003af960c7e07d781447"},"data":{"path":"toy-data.txt","sha256":"fd1520aed6c80d0b7744d51145d88afd0a280aa506a9e17ade0cd6006c06838c"}}

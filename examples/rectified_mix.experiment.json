@@ -1,0 +1,11 @@
+{
+  "schema": "noetome.experiment.v1",
+  "model": {
+    "path": "rectified_mix.model.json",
+    "sha256": "2a11043974151fb4677f52d018a98170480fde99e60bd391de5e55d32c7a1040"
+  },
+  "inputs": [2, -1, 3],
+  "intervention": {"site": "hidden", "operation": "scale", "index": 1, "value": 0.5},
+  "budgets": {"max_forwards": 9, "max_trace_bytes": 8192, "timeout_seconds": 30},
+  "repetitions": 3
+}

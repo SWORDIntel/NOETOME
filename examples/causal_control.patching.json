@@ -1,0 +1,10 @@
+{
+  "schema": "noetome.hidden-patching.v1",
+  "model_sha256": "967bfa386941898001688f766f3218bf4ef9c8a102480e3a117abb96e252177b",
+  "clean_inputs": [[2, -3]],
+  "corrupted_inputs": [[4, -1]],
+  "channel": 0,
+  "control_channel": 3,
+  "output_index": 0,
+  "max_forwards": 8
+}

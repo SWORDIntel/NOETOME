@@ -1,0 +1,13 @@
+{
+  "schema": "noetome.model.v1",
+  "backend": "torch-tiny-mlp-v1",
+  "checkpoint": {
+    "path": "absolute_sum.checkpoint.json",
+    "sha256": "b4c4693c24484e65bf830605c3e42ecc234053e8016e7fa94cde8c5091695abb"
+  },
+  "geometry": {
+    "input_size": 2,
+    "hidden_size": 4,
+    "output_size": 1
+  }
+}

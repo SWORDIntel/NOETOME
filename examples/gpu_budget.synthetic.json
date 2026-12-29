@@ -1,0 +1,27 @@
+{
+  "schema": "noetome.gpu-budget-spec.v1",
+  "kind": "controlled-ablation",
+  "basis": "synthetic",
+  "attempts": 3,
+  "setup_millis_per_attempt": 120,
+  "fixed_artifact_bytes_per_attempt": 600,
+  "resident_device_bytes": 268435456,
+  "reserve_device_bytes": 67108864,
+  "observations": {
+    "examples": 9,
+    "microbatch": 4,
+    "padded_sequence_tokens": 16,
+    "millis_per_batch": 40,
+    "additional_device_bytes": 201326592,
+    "artifact_bytes_per_example": 100
+  },
+  "fit": null,
+  "caps": {
+    "forward_batches": 45,
+    "optimizer_steps": 0,
+    "padded_token_slots": 2880,
+    "wall_millis": 2160,
+    "artifact_bytes": 15300,
+    "peak_device_bytes": 536870912
+  }
+}

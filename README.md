@@ -14,11 +14,17 @@ For the current implementation, see the [capability and interface guide](docs/ne
 
 ## Current toolkit — local quick start
 
-This repository provides the `aegis-lab` model surgery toolkit. The separate
-[NOETOME engine](https://github.com/SWORDIntel/NOETOME-engine) is maintained in
-its own repository, not under `packages/` here. KP15-SUITE pins them separately
-as `training/Ablation` and `suite/NOETOME`; neither toolkit needs the other to
-run.
+NOETOME evolves the `aegis-lab` model surgery toolkit in this repository.
+`src/aegis_lab` retains its existing commands; the peer `src/noetome` package
+adds bounded experiments, debugger, behavioral DIFF, evidence verification,
+checkpoint lineage and CPU adapter fitting. See the [engine migration and
+capability map](docs/engine/README.md).
+
+The combined `aegis-lab` distribution retains the existing editing dependencies.
+For dependency-free engine commands, use `python3 bin/noetome.py capabilities`
+or the standard-library `lora` modes directly from source. Tensor execution
+still requires the appropriate backend. This local candidate has not changed
+the published KP15-SUITE pins.
 
 ```bash
 python3 -m venv .venv

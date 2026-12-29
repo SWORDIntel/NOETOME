@@ -1,0 +1,29 @@
+{
+  "schema": "noetome.diff.v1",
+  "baseline": {
+    "path": "step-4.model.json",
+    "sha256": "59b794373ef12cdf01278f844b3fc07ad572fcafcc90003af960c7e07d781447"
+  },
+  "candidate": {
+    "path": "step-9.model.json",
+    "sha256": "92977e133134cfb455bb060d40e31c25620855ac0992427baa0348d8e96e70d0"
+  },
+  "inputs": {
+    "path": "frozen-inputs.json",
+    "sha256": "902120b2e0bf9f320585ee412ee3976aa0804cf4b3930c7a3541b53b3e575269"
+  },
+  "comparator": {
+    "schema": "noetome.comparator.absolute_max.v1",
+    "tolerance": 0
+  },
+  "budgets": {
+    "max_forwards": 8,
+    "timeout_seconds": 12,
+    "max_trace_bytes": 1024
+  },
+  "provenance": {
+    "case_id": "ontogeny-steps-4-9",
+    "baseline_label": "step-4",
+    "candidate_label": "step-9"
+  }
+}

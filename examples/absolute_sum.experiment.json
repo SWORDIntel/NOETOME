@@ -1,0 +1,23 @@
+{
+  "schema": "noetome.experiment.v1",
+  "model": {
+    "path": "absolute_sum.model.json",
+    "sha256": "6ba862584059974017e0d5cafcb277f089e904245e4c8a0c4d93cee1cdfa7055"
+  },
+  "inputs": [
+    2,
+    -3
+  ],
+  "intervention": {
+    "site": "hidden",
+    "operation": "scale",
+    "index": 0,
+    "value": 0
+  },
+  "budgets": {
+    "max_forwards": 9,
+    "max_trace_bytes": 65536,
+    "timeout_seconds": 30
+  },
+  "repetitions": 3
+}

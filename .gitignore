@@ -23,6 +23,7 @@ env/
 
 # Test and coverage
 .pytest_cache/
+.qualification/
 .coverage
 htmlcov/
 

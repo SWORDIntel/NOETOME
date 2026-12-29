@@ -2,6 +2,12 @@
 
 **Status:** proposed development programme; not a release manifest or experimental result. Existing capabilities are documented in [CAPABILITIES](docs/neurosurgery/CAPABILITIES.md), [QUALIFICATION](docs/neurosurgery/QUALIFICATION.md) and [OPERATIONS](docs/OPERATIONS.md). A phase is complete only when its acceptance evidence is committed or referenced by immutable artifact IDs. No dates or unmeasured speedup targets are assumed.
 
+- [x] Assemble a local evolution candidate with peer `aegis_lab` and `noetome`
+  packages, a unified offline-built wheel, the existing three toolkit entry
+  points, and the new `noetome` entry point. See the [capability map](docs/engine/README.md).
+- [ ] Qualify the combined candidate in a clean KP15 checkout before changing
+  the published engine pin or removing the temporary Ablation pin.
+
 ## 1. Architectural contract
 
 NOETOME starts as the existing all-in-one neural surgery kit and evolves towards a mechanistic reverse-engineering laboratory. Preserve the `aegis_lab` package, existing CLI commands, plan versions, adapter constraints and mandatory operator audits. New instrument names describe logical families, not installed commands. Keep PyTorch as the initial numerical reference. Do not replace working code merely to harmonise language choices with KP15.

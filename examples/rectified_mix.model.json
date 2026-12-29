@@ -1,0 +1,9 @@
+{
+  "schema": "noetome.model.v1",
+  "backend": "torch-tiny-mlp-v1",
+  "checkpoint": {
+    "path": "rectified_mix.checkpoint.json",
+    "sha256": "8b203de47d4fcee3083bff365615b5d6681fd81ac910534ecb32227f8f3e4505"
+  },
+  "geometry": {"input_size": 3, "hidden_size": 3, "output_size": 2}
+}

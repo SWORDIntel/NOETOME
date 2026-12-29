@@ -1,0 +1,9 @@
+{
+  "schema": "noetome.diff.v1",
+  "baseline": {"path": "absolute_sum.model.json", "sha256": "6ba862584059974017e0d5cafcb277f089e904245e4c8a0c4d93cee1cdfa7055"},
+  "candidate": {"path": "absolute_sum.model.json", "sha256": "6ba862584059974017e0d5cafcb277f089e904245e4c8a0c4d93cee1cdfa7055"},
+  "inputs": {"path": "absolute_sum.inputs.json", "sha256": "884327c6db1bd3077cbb34c5b4becc1716557e2d7f2087c5f537fd944aea0fe6"},
+  "comparator": {"schema": "noetome.comparator.absolute_max.v1", "tolerance": 0},
+  "budgets": {"max_forwards": 8, "timeout_seconds": 30, "max_trace_bytes": 65536},
+  "provenance": {"case_id": "self-comparison-control", "baseline_label": "original", "candidate_label": "same-checkpoint"}
+}

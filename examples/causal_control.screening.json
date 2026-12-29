@@ -1,0 +1,6 @@
+{
+  "model_sha256": "967bfa386941898001688f766f3218bf4ef9c8a102480e3a117abb96e252177b",
+  "checkpoint_sha256": "79b641feefd4d511fca58eab99d5f95d22d50f3130893a620b890e72ece600a9",
+  "keep_inputs": [[2, 1], [-1, -1]],
+  "drop_inputs": [[-2, 1], [1, -2]]
+}

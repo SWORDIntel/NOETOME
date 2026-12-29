@@ -1,0 +1,12 @@
+{
+  "schema": "noetome.causal.v1",
+  "model": {"path": "causal_control.model.json", "sha256": "967bfa386941898001688f766f3218bf4ef9c8a102480e3a117abb96e252177b"},
+  "selection_inputs": [[2, -3]],
+  "heldout_inputs": [[4, -1]],
+  "hypotheses": [
+    {"id": "positive-x", "intervention": {"site": "hidden", "operation": "scale", "index": 0, "value": 0}, "irrelevant": {"site": "hidden", "operation": "scale", "index": 3, "value": 0}},
+    {"id": "wrong-negative-x", "intervention": {"site": "hidden", "operation": "scale", "index": 1, "value": 0}, "irrelevant": {"site": "hidden", "operation": "scale", "index": 3, "value": 0}}
+  ],
+  "metric": {"kind": "absolute-output-delta", "output_index": 0, "minimum_effect": 1, "maximum_control_delta": 0},
+  "budgets": {"max_forwards": 20, "timeout_seconds": 30, "max_trace_bytes": 65536}
+}

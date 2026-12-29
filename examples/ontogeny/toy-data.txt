@@ -1,0 +1,1 @@
+Synthetic declared source data; handwritten weights, no training performed.
