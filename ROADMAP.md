@@ -5,8 +5,9 @@
 - [x] Assemble a local evolution candidate with peer `aegis_lab` and `noetome`
   packages, a unified offline-built wheel, the existing three toolkit entry
   points, and the new `noetome` entry point. See the [capability map](docs/engine/README.md).
-- [ ] Qualify the combined candidate in a clean KP15 checkout before changing
-  the published engine pin or removing the temporary Ablation pin.
+- [x] Rehearse the combined tree in an isolated KP15 checkout with no separate
+  Ablation checkout: 76 launcher/bridge tests and the pinned CPU replay and
+  adapter reload passed.
 
 ## 1. Architectural contract
 

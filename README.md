@@ -23,8 +23,10 @@ capability map](docs/engine/README.md).
 The combined `aegis-lab` distribution retains the existing editing dependencies.
 For dependency-free engine commands, use `python3 bin/noetome.py capabilities`
 or the standard-library `lora` modes directly from source. Tensor execution
-still requires the appropriate backend. This local candidate has not changed
-the published KP15-SUITE pins.
+still requires the appropriate backend. Optional native components are not
+fetched by recursive checkout. The old, unmapped `QIHSE` and `NOT_STISLA`
+gitlinks are retained in Git history; the in-tree `not_stisla/` sources and
+existing native library configuration are unchanged.
 
 ```bash
 python3 -m venv .venv

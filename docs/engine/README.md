@@ -14,8 +14,8 @@ extras; it now requires Python 3.10 or later. A source checkout still permits
 Tensor-backed features load their dependencies only when invoked. Co-location
 does not change backend qualification or imply engine-to-toolkit dispatch.
 
-This is a local candidate. The KP15 launcher contract remains `bin/noetome.py`
-relative to `suite/NOETOME`; switching its published pin is a separate step.
+The KP15 launcher contract remains `bin/noetome.py` relative to `suite/NOETOME`.
+The unified tree does not need a second Ablation checkout.
 
 - [Architecture](ARCHITECTURE.md): boundaries and planned engine roles.
 - [Integration](INTEGRATION.md): suite interfaces and qualification gates.
