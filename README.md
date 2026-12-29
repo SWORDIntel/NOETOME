@@ -14,7 +14,11 @@ For the current implementation, see the [capability and interface guide](docs/ne
 
 ## Current toolkit — local quick start
 
-NOETOME's present implementation is the `aegis-lab` all-in-one model surgery kit. The research programmes below extend that foundation rather than replace it.
+This repository provides the `aegis-lab` model surgery toolkit. The separate
+[NOETOME engine](https://github.com/SWORDIntel/NOETOME-engine) is maintained in
+its own repository, not under `packages/` here. KP15-SUITE pins them separately
+as `training/Ablation` and `suite/NOETOME`; neither toolkit needs the other to
+run.
 
 ```bash
 python3 -m venv .venv
